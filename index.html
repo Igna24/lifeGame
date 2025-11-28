@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de la Vida de Conway</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Juego de la Vida</h1>
+        <p>Define el estado inicial haciendo clic en las celdas y luego inicia la simulación.</p>
+      </div>
+      <div class="controls">
+        <button id="start-btn">Iniciar</button>
+        <button id="pause-btn" disabled>Pausar</button>
+        <label class="slider-group">
+          <span>Velocidad</span>
+          <input type="range" id="speed" min="1" max="10" value="5" step="1">
+          <span id="speed-label">550 ms</span>
+        </label>
+        <label class="file-input">
+          <span>Cargar JSON</span>
+          <input type="file" id="file-loader" accept="application/json">
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="grid" aria-label="Tablero del Juego de la Vida"></canvas>
+    </main>
+
+    <footer>
+      <p>Grid 100 x 100. Velocidad ajusta el delay entre generaciones. Fuera del borde todos los vecinos se consideran muertos.</p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
